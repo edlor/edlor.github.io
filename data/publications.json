@@ -1,5 +1,16 @@
 [
   {
+    "title": "Wikipedia and Grokipedia: A Comparison of Human and Generative Encyclopedias",
+    "venue": "ACM Transactions on the Web",
+    "year": 2026,
+    "authors": "Ortal Hadad, Edoardo Loru, Jacopo Nudo, Anita Bonetti, Matteo Cinelli, Walter Quattrociocchi",
+    "abstract": "We present a comparative analysis of Wikipedia and Grokipedia to examine how generative mediation alters content selection, textual rewriting, narrative structure, and evaluative framing in encyclopedic content. Not all Wikipedia pages appear in Grokipedia. We model which pages are included as a function of Wikipedia page popularity, density of reference, and recent editorial activity. Inclusion is non-uniform: pages with higher visibility and greater editorial conflict in Wikipedia are more likely to appear in Grokipedia. For included pages, we distinguish between verbatim reproduction and generative rewriting. Rewriting is more frequent for pages with higher reference density and recent controversy, while highly popular pages are more often reproduced without modification. We compare editing activity across the two platforms and estimate page complexity using a fitness-complexity framework to assess whether generative mediation alters patterns of editorial participation. To assess narrative organization, we construct actor-relation networks from article texts using abstract meaning representation. Across multiple topical domains, including U.S. Politics, Geopolitics, and Conspiracy-related narratives, narrative structure remains largely consistent between the two sources. Analysis of lead sections shows broadly correlated framing, with localized shifts in laudatory and conflict-oriented language for some topics in Grokipedia. Overall, generative systems preserve the main structural organization of encyclopedic content, while affecting how content is selected, rewritten, and framed.",
+    "doi": "10.1145/3840301",
+    "cite": "Hadad, O., Loru, E., Nudo, J., Bonetti, A., Cinelli, M., & Quattrociocchi, W. (2026). Wikipedia and Grokipedia: A Comparison of Human and Generative Encyclopedias. ACM Transactions on the Web, 21(1), 1–29. https://doi.org/10.1145/3840301",
+    "selected": false,
+    "latest": true
+  },
+  {
     "title": "Modelling the feedback-driven dynamics of news coverage and engagement on social media",
     "venue": "Proceedings of the Royal Society A",
     "year": 2026,
@@ -90,23 +101,6 @@
     "abstract": "Large language models generate text through probabilistic sampling from high-dimensional distributions, yet how this process reshapes the structural statistical organization of language remains incompletely characterized. Here we show that lossless compression provides a simple, model-agnostic measure of statistical regularity that differentiates generative regimes directly from surface text. We analyze compression behavior across three progressively more complex information ecosystems: controlled human-LLM continuations, generative mediation of a knowledge infrastructure (Wikipedia vs. Grokipedia), and fully synthetic social interaction environments (Moltbook vs. Reddit). Across settings, compression reveals a persistent structural signature of probabilistic generation. In controlled and mediated contexts, LLM-produced language exhibits higher structural regularity and compressibility than human-written text, consistent with a concentration of output within highly recurrent statistical patterns. However, this signature shows scale dependence: in fragmented interaction environments the separation attenuates, suggesting a fundamental limit to surface-level distinguishability at small scales. This compressibility-based separation emerges consistently across models, tasks, and domains and can be observed directly from surface text without relying on model internals or semantic evaluation. Overall, our findings introduce a simple and robust framework for quantifying how generative systems reshape textual production, offering a structural perspective on the evolving complexity of communication.",
     "doi": "10.48550/arXiv.2602.18152",
     "cite": "Hadad, O., Loru, E., Nudo, J., Di Marco, N., Cinelli, M., & Quattrociocchi, W. (2026). The Statistical Signature of LLMs (Version 1). arXiv. https://doi.org/10.48550/ARXIV.2602.18152",
-    "selected": false,
-    "latest": false
-  },
-  {
-    "title": "Wikipedia and Grokipedia: A Comparison of Human and Generative Encyclopedias",
-    "highlights": [
-      "We compare Wikipedia and Grokipedia v0.1",
-      "Wikipedia pages most often rewritten by Grok are those with more references and reverts",
-      "Wikipedia's editors show event-driven activity, while Grokipedia's favor specific topics",
-      "Shifts in narrative and framing are restricted to salient pages, particularly for U.S. politics"
-    ],
-    "venue": "arXiv",
-    "year": 2026,
-    "authors": "Ortal Hadad, Edoardo Loru, Jacopo Nudo, Anita Bonetti, Matteo Cinelli, Walter Quattrociocchi",
-    "abstract": "We present a comparative analysis of Wikipedia and Grokipedia to examine how generative mediation alters content selection, textual rewriting, narrative structure, and evaluative framing in encyclopedic content. We model page inclusion in Grokipedia as a function of Wikipedia page popularity, density of reference, and recent editorial activity. Inclusion is non-uniform: pages with higher visibility and greater editorial conflict in Wikipedia are more likely to appear in Grokipedia. For included pages, we distinguish between verbatim reproduction and generative rewriting. Rewriting is more frequent for pages with higher reference density and recent controversy, while highly popular pages are more often reproduced without modification. We compare editing activity across the two platforms and estimate page complexity using a fitness-complexity framework to assess whether generative mediation alters patterns of editorial participation. To assess narrative organization, we construct actor-relation networks from article texts using abstract meaning representation. Across multiple topical domains, including U.S. politics, geopolitics, and conspiracy-related narratives, narrative structure remains largely consistent between the two sources. Analysis of lead sections shows broadly correlated framing, with localized shifts in laudatory and conflict-oriented language for some topics in Grokipedia. Overall, generative systems preserve the main structural organization of encyclopedic content, while affecting how content is selected, rewritten, and framed.",
-    "doi": "10.48550/arXiv.2602.05519",
-    "cite": "Hadad, O., Loru, E., Nudo, J., Bonetti, A., Cinelli, M., & Quattrociocchi, W. (2026). Wikipedia and Grokipedia: A Comparison of Human and Generative Encyclopedias (Version 1). arXiv. https://doi.org/10.48550/ARXIV.2602.05519",
     "selected": false,
     "latest": false
   },
