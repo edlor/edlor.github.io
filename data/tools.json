@@ -19,6 +19,11 @@
       "name": "data.table",
       "url": "https://rdatatable.gitlab.io/data.table/",
       "tooltip": "Very fast R library for data manipulation with concise syntax. Well integrated within the R ecosystem and with no dependencies (i.e., reliable). Can even be used as a backend for dplyr!"
+    },
+    {
+      "name": "duckdb",
+      "url": "https://duckdb.org/",
+      "tooltip": "Easily portable analytical database. It's in-process, meaning it doesn't require dedicated server and client. This makes it super convenient to explore or clean data without relying on a Python or R environment."
     }
   ],
   "data viz": [
@@ -43,23 +48,6 @@
       "tooltip": "Open-source software to visualize graphs and networks. Very useful for exploration, also thanks to its fast layout algorithms. There's also a (nicer) web-based version called Gephi Lite."
     }
   ],
-  "llms": [
-    {
-      "name": "ellmer",
-      "url": "https://ellmer.tidyverse.org",
-      "tooltip": "As official support for R is lackluster, this is a great library to interface with all kinds of model providers, both remote and local. It's also part of the tidyverse! Other R alternatives are tidyllm, mall, or ollamar and rollama (as ollama-only interfaces)."
-    },
-    {
-      "name": "adk",
-      "url": "https://github.com/google/adk-python",
-      "tooltip": "Python toolkit by Google to develop and deploy AI agents. Flexible, powerful, and well documented. An easier-to-start-with alternative is HuggingFace's smolagents, also for Python."
-    },
-    {
-      "name": "ollama",
-      "url": "https://ollama.com",
-      "tooltip": "Not a library per se, but a great tool to run and manage local LLMs. Runs in the background and exposes a REST API any other library can easily interface with."
-    }
-  ],
   "other pkgs": [
     {
       "name": "igraph",
@@ -80,18 +68,13 @@
       "name": "graph-tool",
       "url": "https://graph-tool.skewed.de",
       "tooltip": "Network analysis toolkit for Python. Fast and feature-rich, though I can't quite get my head around its interface. I mostly use it for its implementation of stochastic block modeling."
-    },
-    {
-      "name": "markitdown",
-      "url": "https://github.com/microsoft/markitdown",
-      "tooltip": "Python utility to convert a wide range of formats into Markdown, particularly for use with LLMs or in other NLP pipelines."
     }
   ],
   "aux tools": [
     {
-      "name": "zed",
-      "url": "https://zed.dev/",
-      "tooltip": "Minimal (but powerful) code editor. Fast, has support for many languages, and has a number of great features out of the box that are also easy to use (such as remote development)."
+      "name": "neovim",
+      "url": "https://neovim.io/",
+      "tooltip": "Terminal text editor descendant of Vim. It enables a seamless experience across programming languages and on local or remote machines. I use it in combination with a terminal multiplexer (currently, tmux, but I'm also playing with Rex). "
     },
     {
       "name": "docker",
@@ -106,12 +89,7 @@
     {
       "name": "renv",
       "url": "https://rstudio.github.io/renv/index.html",
-      "tooltip": "Package to create reproducible environments for R. Works great but doesn't also manage the R installation, just the packages. But can be used alongside docker. Alternatives are in development, such as rv (inspired by Python's uv) and rix (based on Nix)."
-    },
-    {
-      "name": "micromamba",
-      "url": "https://mamba.readthedocs.io/en/latest/user_guide/micromamba.html",
-      "tooltip": "This is a lightweight version of mamba, which is itself a rewrite of (the much slower) conda. Works great, but these days I tend to rely on uv."
+      "tooltip": "Package to create reproducible environments for R. Works great but doesn't also manage the R installation, just the packages. Potentially better alternatives such as rv are in development, but still not quite there yet, for me."
     }
   ]
 }
