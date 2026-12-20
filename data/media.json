@@ -1,11 +1,70 @@
 {
   "media": [
     {
+      "name": "Il Privilegio dell’incompetenza",
+      "source": "Matteo Flora",
+      "date": "Dec 2026",
+      "lang": "it",
+      "url": "https://mgpf.it/2026/12/05/il-privilegio-della-incompetenza.html"
+    },
+    {
+      "name": "Parole dell’anno 2026, “epistemia” vince nella Svizzera italiana",
+      "source": "RSI",
+      "date": "Dec 2026",
+      "lang": "it",
+      "url": "https://www.rsi.ch/info/ticino-grigioni-e-insubria/Parole-dell%E2%80%99anno-2026-%E2%80%9Cepistemia%E2%80%9D-vince-nella-Svizzera-italiana--4282507.html"
+    },
+    {
+      "name": "Da esperimento a rivoluzione: come ChatGPT ha cambiato le nostre vite in quattro anni",
+      "source": "La Stampa",
+      "date": "Nov 2026",
+      "lang": "it",
+      "url": "https://www.lastampa.it/tech/2026/11/30/news/chatgpt_anniversario_quattro_vite_cambiate-15813847/"
+    },
+    {
+      "name": "L’era dell’epistemia",
+      "source": "Le Scienze",
+      "date": "Jul 2026",
+      "lang": "it",
+      "selected": true,
+      "url": "https://www.lescienze.it/riviste/2026/07/24/news/l_era_dell_epistemia-22420094/"
+    },
+    {
+      "name": "Parole nuove: Epistemia",
+      "source": "Accademia della Crusca",
+      "date": "Jun 2026",
+      "lang": "it",
+      "selected": true,
+      "url": "https://id.accademiadellacrusca.org/articoli/epistemia/41671"
+    },
+    {
+      "name": "La musique occidentale se simplifie et se répète depuis 400 ans : ce que les algorithmes révèlent sur notre cerveau culturel",
+      "source": "Science et Vie",
+      "date": "May 2026",
+      "lang": "fr",
+      "url": "https://www.science-et-vie.com/societe/la-musique-occidentale-se-simplifie-et-se-repete-depuis-400-ans-ce-que-les-algorithmes-revelent-sur-notre-cerveau-culturel-238787.html"
+    },
+    {
       "name": "Friday essay: why radical ideas from psychoanalysis are my guiding light in a chaotic world",
       "source": "The Conversation",
       "date": "Apr 2026",
       "lang": "en",
       "url": "https://theconversation.com/friday-essay-why-radical-ideas-from-psychoanalysis-are-my-guiding-light-in-a-chaotic-world-272446"
+    },
+    {
+      "name": "Changing our tune: Classical and jazz music are becoming less complicated, study finds",
+      "source": "Euronews",
+      "date": "Apr 2026",
+      "lang": "en",
+      "url": "https://www.euronews.com/2026/04/28/changing-our-tune-classical-and-jazz-music-are-becoming-less-complicated-study-finds"
+    },
+    {
+      "name": "Classical and jazz music have become ‘less complex’ since 1960s",
+      "source": "The Times",
+      "date": "Apr 2026",
+      "lang": "en",
+      "selected": true,
+      "url": "https://www.thetimes.com/uk/science/article/jazz-music-classical-simpler-pop-rock-rjxmhwr8d"
     },
     {
       "name": "What we risk when we confuse AI and human intelligence",
@@ -48,7 +107,6 @@
       "source": "Wired",
       "date": "Dec 2025",
       "lang": "it",
-      "selected": true,
       "url": "https://www.wired.it/article/epistemia-illusione-conoscenza-chatbot/"
     },
     {
@@ -87,6 +145,20 @@
       "lang": "it",
       "selected": true,
       "url": "https://www.corriere.it/tecnologia/25_ottobre_13/l-ai-ha-un-pregiudizio-politico-studio-italiano-rivela-perche-i-siti-di-destra-sono-etichettati-spesso-come-inaffidabili-c929f490-b3d4-4506-8e0a-15c3d5069xlk.shtml"
+    },
+    {
+      "name": "Slang is so not lit",
+      "source": "The Michigan Daily",
+      "date": "Feb 2025",
+      "lang": "en",
+      "url": "https://www.michigandaily.com/opinion/columns/slang-is-so-not-lit/"
+    },
+    {
+      "name": "L’intelligenza artificiale può valutare l’affidabilità delle notizie?",
+      "source": "Il Sole 24 ORE",
+      "date": "Feb 2025",
+      "lang": "it",
+      "url": "https://www.ilsole24ore.com/art/l-intelligenza-artificiale-puo-valutare-l-affidabilita-notizie-AGyjgVqC"
     }
   ]
 }
