@@ -64,7 +64,8 @@
 
         <div class="side-block">
           <p class="label">profiles</p>
-          <div class="buttons">
+          <button class="label profiles-toggle" type="button" aria-controls="profile-links" aria-expanded="false" hidden>profiles</button>
+          <div class="buttons" id="profile-links">
             <a class="btn" href="https://linkedin.com/in/edoardoloru" target="_blank">linkedin ↗</a>
             <a class="btn" href="https://scholar.google.com/citations?user=q8-1yvMAAAAJ&amp;hl=it" target="_blank">scholar ↗</a>
             <a class="btn" href="https://www.researchgate.net/profile/Edoardo-Loru" target="_blank">researchgate ↗</a>
@@ -107,7 +108,7 @@
       </section>
 
       <section class="card" id="publications">
-        <h2>publications <span class="count" id="pub-count"></span></h2>
+        <h2>publications</h2>
         <!-- Shown only when at least one paper has "latest": true -->
         <div class="paper-group" id="latest-block" hidden>
           <h3 class="group-title">latest</h3>

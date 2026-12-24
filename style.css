@@ -56,6 +56,7 @@
   /* To go back to the system monospace, delete "Iosevka Fixed", here */
   --mono: "Iosevka Fixed", ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
+  --grain: url("assets/grain.svg");
   --desk: #E6E9EB;
   --surface: #FFFFFF;
   --ink: #2A2D30;
@@ -88,6 +89,8 @@
     --faint: #A1A5A9;
     --line: #5E6266;
     --soft: #383B3E;
+    --header-fill: #343638;
+    --header-stripe: #494C4F;
     --block: #121314;
     --accent: #F17C51;
     --rule-heavy: 1.5px solid #90959A;
@@ -106,6 +109,8 @@
   --faint: #A1A5A9;
   --line: #5E6266;
   --soft: #383B3E;
+  --header-fill: #343638;
+  --header-stripe: #494C4F;
   --block: #121314;
   --accent: #F17C51;
   --rule-heavy: 1.5px solid #90959A;
@@ -130,7 +135,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--desk);
+  background: var(--desk) var(--grain);
   color: var(--ink);
   font: 17px/1.5 var(--ui);
 }
@@ -174,7 +179,6 @@ h3 {
 
 .label,
 .meta,
-.count,
 .tag,
 .btn,
 .row-date {
@@ -245,7 +249,10 @@ h3 {
 /* ---------- Cards ---------- */
 
 .card {
+  /* Keep the grain softer behind text. */
+  --paper: color-mix(in srgb, var(--surface) 60%, transparent);
   background: var(--surface);
+  background-image: linear-gradient(var(--paper), var(--paper)), var(--grain);
   border: var(--rule-heavy);
   box-shadow: var(--shadow);
   padding: var(--pad);
@@ -254,8 +261,9 @@ h3 {
 /* Card header: a full-width bar with a heavy rule under it */
 .card > h2 {
   display: flex;
-  justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
+  gap: 14px;
+  background: var(--header-fill, var(--soft));
   margin: -20px -24px 20px;
   padding: 10px 24px 8px;
   border-bottom: var(--rule-heavy);
@@ -264,9 +272,11 @@ h3 {
   text-transform: lowercase;
 }
 
-.count {
-  font-size: 15px;
-  color: var(--faint);
+.card > h2::after {
+  content: "";
+  flex: 1;
+  height: 7px;
+  background: repeating-linear-gradient(var(--header-stripe, var(--line)) 0 1px, transparent 1px 3px);
 }
 
 /* Menu jumps stop level with the sticky left column (same as .side top) */
@@ -383,14 +393,44 @@ section.card {
   text-decoration: none;
 }
 
-.nav a::before {
-  content: "» ";
+/* ---------- Buttons and tags ---------- */
+
+.profiles-toggle {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Size the disclosure triangles independently of the font glyphs. */
+button[aria-expanded]::after,
+.fold > summary::after,
+.paper > summary::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-inline: 4px solid transparent;
+  border-top: 5px solid currentColor;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+
+button[aria-expanded="true"]::after,
+.fold[open] > summary::after {
+  transform: rotate(180deg);
+}
+
+.profiles-toggle[aria-expanded="false"]::after {
   color: var(--accent);
 }
 
-/* ---------- Buttons and tags ---------- */
+.profiles-toggle:not([hidden]) + .buttons {
+  margin-top: 8px;
+}
 
-.buttons {
+.buttons:not([hidden]) {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
@@ -414,6 +454,7 @@ section.card {
   cursor: pointer;
 }
 
+.nav a:hover,
 .btn:hover {
   background: var(--soft);
 }
@@ -551,14 +592,13 @@ section.card {
 }
 
 .paper > summary::before {
-  content: "▸";
-  font-family: var(--mono);
+  margin: calc(0.75em - 2.5px) 0 0;
+  transform: rotate(-90deg);
   color: var(--faint);
 }
 
 .paper[open] > summary::before {
-  content: "▾";
-  color: var(--accent);
+  transform: none;
 }
 
 .paper > summary:hover {
@@ -567,6 +607,10 @@ section.card {
 
 .paper-title {
   font-weight: 600;
+}
+
+.paper > summary .meta {
+  display: block;
 }
 
 .paper-body {
@@ -663,13 +707,7 @@ section.card {
 }
 
 .fold > summary::after {
-  content: " ▾";
   color: var(--faint);
-}
-
-.fold[open] > summary::after {
-  content: " ▴";
-  color: var(--accent);
 }
 
 .fold > summary:hover {

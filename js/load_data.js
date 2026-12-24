@@ -59,7 +59,7 @@ function highlightsHTML(p) {
 function paperActions(p, abstractId) {
   return `
     <div class="actions">
-      ${abstractId ? `<button class="btn small" type="button" aria-expanded="false" aria-controls="${abstractId}">abstract ▾</button>` : ""}
+      ${abstractId ? `<button class="btn small" type="button" aria-expanded="false" aria-controls="${abstractId}">abstract</button>` : ""}
       <a class="btn small" href="https://doi.org/${esc(p.doi)}" target="_blank">paper ↗</a>
       <a class="btn small" href="https://doi2bib.org/bib/${esc(p.doi)}" target="_blank">bib ↗</a>
       <button class="btn small" type="button" data-copy="${esc(p.doi)}">copy doi</button>
@@ -74,7 +74,7 @@ const featuredPaper = prefix => (p, i) => {
     <article class="featured-paper">
       <h4>${esc(p.title)}</h4>
       <p class="authors">${authorsHTML(p)}</p>
-      <div class="meta">${esc(p.venue)} · ${esc(p.year)}${isPreprint(p) ? ` <span class="tag">preprint</span>` : ""}</div>
+      <div class="meta">${esc(p.venue)} (${esc(p.year)})${isPreprint(p) ? ` <span class="tag">preprint</span>` : ""}</div>
       ${highlightsHTML(p)}
       ${paperActions(p, id)}
       <div class="abstract" id="${id}" hidden><p>${esc(p.abstract)}</p></div>
@@ -87,8 +87,8 @@ function paperRow(p) {
     <details class="paper">
       <summary>
         <span>
-          <span class="paper-title">${esc(p.title)}</span>
-          <span class="meta">· ${esc(p.venue)}</span> ${tags}
+          <span class="paper-title">${esc(p.title)}</span> ${tags}
+          <span class="meta">${esc(p.venue)}</span>
         </span>
       </summary>
       <div class="paper-body">
@@ -114,7 +114,6 @@ async function loadPublications() {
     return;
   }
 
-  document.getElementById("pub-count").textContent = papers.length;
   document.getElementById("all-count").textContent = `(${papers.length})`;
 
   const latest = papers.filter(p => p.latest);
@@ -173,7 +172,7 @@ async function loadTalks() {
             <span class="row-date">${esc(t.year)}</span>
             <div>
               ${esc(t.title)}
-              <div class="meta">${meta.join(" · ")}</div>
+              <div class="meta">${meta.join(" / ")}</div>
             </div>
           </li>`;
       }).join("")}
@@ -249,7 +248,22 @@ async function loadTools() {
 
 /* ---------- Page behaviour ---------- */
 
-// One listener for the buttons built above (abstract toggles, copy citation)
+// Keep profiles visible on desktop and without JavaScript.
+function setupProfiles() {
+  const toggle = document.querySelector(".profiles-toggle");
+  const links = document.getElementById("profile-links");
+  if (!toggle || !links) return;
+  const narrow = matchMedia("(max-width: 860px)");
+  function sync() {
+    toggle.hidden = !narrow.matches;
+    toggle.previousElementSibling.hidden = narrow.matches;
+    links.hidden = narrow.matches && toggle.getAttribute("aria-expanded") !== "true";
+  }
+  narrow.addEventListener("change", sync);
+  sync();
+}
+
+// One listener for disclosures and copy buttons
 document.addEventListener("click", async e => {
   const toggle = e.target.closest("button[aria-controls]");
   if (toggle) {
@@ -341,6 +355,7 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("year").textContent = new Date().getFullYear();
   showEmail();
   setupThemeToggle();
+  setupProfiles();
   loadPublications();
   loadTalks();
   loadMedia();
