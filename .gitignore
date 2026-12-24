@@ -3,3 +3,4 @@ tests/
 SPEC.md
 .claude/
 .editorconfig
+/dist/

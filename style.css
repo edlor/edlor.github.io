@@ -68,7 +68,6 @@
   --accent: #D85A30;
   --on-accent: #FFFFFF;
   --hi: #F7D9CC;
-  --error: #A32D2D;
   --warning: #854F0B;
 
   --rule-heavy: 1.5px solid var(--ink);
@@ -96,7 +95,6 @@
     --accent: #F17C51;
     --rule-heavy: 1.5px solid #90959A;
     --hi: #59382E;
-    --error: #F09595;
     --warning: #EF9F27;
     color-scheme: dark;
   }
@@ -117,7 +115,6 @@
   --accent: #F17C51;
   --rule-heavy: 1.5px solid #90959A;
   --hi: #59382E;
-  --error: #F09595;
   --warning: #EF9F27;
   color-scheme: dark;
 }
@@ -208,8 +205,8 @@ h3 {
   color: var(--ink);
 }
 
-.error {
-  color: var(--error);
+.actions button[hidden] {
+  display: none;
 }
 
 /* ---------- Page layout ---------- */

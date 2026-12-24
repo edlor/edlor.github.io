@@ -111,32 +111,29 @@
       <section class="card" id="publications">
         <h2>publications</h2>
         <!-- Shown only when at least one paper has "latest": true -->
-        <div class="paper-group" id="latest-block" hidden>
+        <div class="paper-group" id="latest-block"{{latestHidden}}>
           <h3 class="group-title">latest</h3>
-          <div id="papers-latest"></div>
+          <div id="papers-latest">{{papers-latest}}</div>
         </div>
         <div class="paper-group">
           <h3 class="group-title">selected</h3>
-          <div id="papers-selected"></div>
+          <div id="papers-selected">{{papers-selected}}</div>
         </div>
         <details class="fold">
-          <summary>all papers <span id="all-count"></span></summary>
-          <div id="papers-all"></div>
+          <summary>all papers <span id="all-count">{{all-count}}</span></summary>
+          <div id="papers-all">{{papers-all}}</div>
         </details>
-        <noscript>
-          <p>The list of papers needs JavaScript. You can also find them on <a href="https://scholar.google.com/citations?user=q8-1yvMAAAAJ&amp;hl=it">Google Scholar</a>.</p>
-        </noscript>
       </section>
 
       <section class="card" id="talks">
         <h2>talks</h2>
-        <div id="talks-list"></div>
+        <div id="talks-list">{{talks-list}}</div>
       </section>
 
       <section class="card" id="media">
         <h2>media</h2>
         <p>Some of my work has been discussed in news outlets and on social media.</p>
-        <div id="media-list"></div>
+        <div id="media-list">{{media-list}}</div>
       </section>
 
       <section class="card" id="tools">
@@ -151,7 +148,7 @@
           I honestly feel lucky to have started learning programming way before LLMs were a thing.
         </p>
         <p>That said, here's what I rely on in my day-to-day work:</p>
-        <div id="tools-list"></div>
+        <div id="tools-list">{{tools-list}}</div>
       </section>
 
       <footer class="footer">
@@ -159,13 +156,13 @@
           <a href="https://github.com/edlor/edlor.github.io" target="_blank">Source code</a> licensed under <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank">GPLv3 or later</a>.
           If you want to use this as a template, <a href="https://github.com/edlor/edlor.github.io/fork" target="_blank">fork it!</a>
         </p>
-        <p>Copyright (c) <span id="year">2026</span> Edoardo Loru</p>
+        <p>Copyright (c) <span id="year">{{year}}</span> Edoardo Loru</p>
       </footer>
 
     </main>
   </div>
 
-  <script src="js/load_data.js"></script>
+  <script src="js/interactions.js"></script>
 </body>
 
 </html>
