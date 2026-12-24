@@ -90,6 +90,7 @@
     --line: #5E6266;
     --soft: #383B3E;
     --header-fill: #343638;
+    --footer-line: var(--soft);
     --header-stripe: #494C4F;
     --block: #121314;
     --accent: #F17C51;
@@ -110,6 +111,7 @@
   --line: #5E6266;
   --soft: #383B3E;
   --header-fill: #343638;
+  --footer-line: var(--soft);
   --header-stripe: #494C4F;
   --block: #121314;
   --accent: #F17C51;
@@ -364,9 +366,13 @@ section.card {
   color: var(--muted);
 }
 
+.affiliation,
+#email {
+  font-size: 16px;
+}
+
 .affiliation {
   margin: 0;
-  font-size: 15px;
   line-height: 1.45;
 }
 
@@ -444,36 +450,32 @@ button[aria-expanded="true"]::after,
 .btn {
   display: inline-block;
   padding: 4px 10px;
-  border: var(--rule-heavy);
+  border: var(--rule-light);
   background: var(--surface);
   color: var(--ink);
-  box-shadow: var(--shadow-small);
   font-size: 15px;
   line-height: 1.4;
   text-decoration: none;
   cursor: pointer;
 }
 
-.nav a:hover,
-.btn:hover {
+.nav a:hover {
   background: var(--soft);
 }
 
-.btn:not(.small):active,
 .theme-toggle:active {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 var(--block);
 }
 
-/* Secondary buttons inside a box: light border, no shadow */
+/* Secondary buttons inside a box */
 .btn.small {
   padding: 1px 8px;
-  border: var(--rule-light);
-  box-shadow: none;
   background: transparent;
   color: var(--muted);
 }
 
+.btn:hover,
 .btn.small:hover {
   color: var(--ink);
   border-color: var(--ink);
@@ -762,6 +764,9 @@ button[aria-expanded="true"]::after,
 /* ---------- Footer ---------- */
 
 .footer {
+  margin-top: 24px;
+  padding-top: 12px;
+  border-top: 1px solid var(--footer-line, var(--line));
   font-family: var(--mono);
   font-size: 14px;
   color: var(--faint);
