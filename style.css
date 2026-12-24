@@ -49,8 +49,7 @@
 
 /* ---------- Tokens ---------- */
 
-/* Light neutrals lean slightly cool (blue-grey); dark ones are warm and
-   lower-contrast. One orange accent.
+/* Cool light greys and neutral charcoal share an orange accent.
    --hi is the accent tint used to highlight hovered links. */
 :root {
   --ui: "Roboto Condensed", system-ui, sans-serif;
@@ -82,15 +81,17 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --desk: #22211F;
-    --surface: #2D2C29;
-    --ink: #DCD8D0;
-    --muted: #A9A59C;
-    --faint: #85827B;
-    --line: #575550;
-    --soft: #353430;
-    --block: #161513;
-    --hi: #5E3727;
+    --desk: #202122;
+    --surface: #2D2F31;
+    --ink: #E9EAEB;
+    --muted: #BFC2C5;
+    --faint: #A1A5A9;
+    --line: #5E6266;
+    --soft: #383B3E;
+    --block: #121314;
+    --accent: #F17C51;
+    --rule-heavy: 1.5px solid #90959A;
+    --hi: #59382E;
     --error: #F09595;
     --warning: #EF9F27;
     color-scheme: dark;
@@ -98,15 +99,17 @@
 }
 
 :root[data-theme="dark"] {
-  --desk: #22211F;
-  --surface: #2D2C29;
-  --ink: #DCD8D0;
-  --muted: #A9A59C;
-  --faint: #85827B;
-  --line: #575550;
-  --soft: #353430;
-  --block: #161513;
-  --hi: #5E3727;
+  --desk: #202122;
+  --surface: #2D2F31;
+  --ink: #E9EAEB;
+  --muted: #BFC2C5;
+  --faint: #A1A5A9;
+  --line: #5E6266;
+  --soft: #383B3E;
+  --block: #121314;
+  --accent: #F17C51;
+  --rule-heavy: 1.5px solid #90959A;
+  --hi: #59382E;
   --error: #F09595;
   --warning: #EF9F27;
   color-scheme: dark;
@@ -147,7 +150,7 @@ sup {
 
 a {
   color: var(--ink);
-  text-decoration: underline 1px var(--line);
+  text-decoration: underline 1px var(--faint);
   text-underline-offset: 3px;
 }
 
@@ -256,7 +259,7 @@ h3 {
   margin: -20px -24px 20px;
   padding: 10px 24px 8px;
   border-bottom: var(--rule-heavy);
-  font: 400 15px/1.4 var(--mono);
+  font: 400 16px/1.4 var(--mono);
   letter-spacing: 0.06em;
   text-transform: lowercase;
 }
@@ -306,9 +309,10 @@ section.card {
   width: 30px;
   height: 30px;
   padding: 0;
-  border: var(--rule-light);
-  background: var(--desk);
-  color: var(--faint);
+  border: var(--rule-heavy);
+  box-shadow: var(--shadow-small);
+  background: var(--surface);
+  color: var(--muted);
   font: 400 15px/1 var(--mono);
   cursor: pointer;
 }
@@ -412,6 +416,12 @@ section.card {
 
 .btn:hover {
   background: var(--soft);
+}
+
+.btn:not(.small):active,
+.theme-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--block);
 }
 
 /* Secondary buttons inside a box: light border, no shadow */
