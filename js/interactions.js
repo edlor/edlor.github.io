@@ -15,7 +15,7 @@ function setupProfiles() {
   sync();
 }
 
-// One listener for disclosures and copy buttons
+// Mobile profile links and copy buttons
 document.addEventListener("click", async e => {
   const toggle = e.target.closest("button[aria-controls]");
   if (toggle) {
@@ -103,11 +103,7 @@ function setupThemeToggle() {
   button.hidden = false;
 }
 
-// Abstracts start readable and controls stay hidden until their handlers are ready.
-for (const button of document.querySelectorAll(".actions button")) {
-  if (button.hasAttribute("aria-controls")) {
-    document.getElementById(button.getAttribute("aria-controls")).hidden = true;
-  }
+for (const button of document.querySelectorAll("button[data-copy]")) {
   button.hidden = false;
 }
 

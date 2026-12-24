@@ -408,6 +408,7 @@ section.card {
 
 /* Size the disclosure triangles independently of the font glyphs. */
 button[aria-expanded]::after,
+.abstract-toggle > summary::after,
 .fold > summary::after,
 .paper > summary::before {
   content: "";
@@ -421,6 +422,7 @@ button[aria-expanded]::after,
 }
 
 button[aria-expanded="true"]::after,
+.abstract-toggle[open] > summary::after,
 .fold[open] > summary::after {
   transform: rotate(180deg);
 }
@@ -479,7 +481,7 @@ button[aria-expanded="true"]::after,
   background: var(--soft);
 }
 
-.btn[aria-expanded="true"] {
+.abstract-toggle[open] > summary {
   background: var(--ink);
   border-color: var(--ink);
   color: var(--surface);
@@ -548,6 +550,30 @@ button[aria-expanded="true"]::after,
   flex-wrap: wrap;
   gap: 4px;
   margin-top: 12px;
+}
+
+.abstract-toggle > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Keep the summary in the action row and put the open text below all buttons. */
+@supports selector(details::details-content) {
+  .abstract-toggle {
+    display: contents;
+  }
+
+  .abstract-toggle:not([open])::details-content {
+    display: none;
+  }
+
+  .abstract-toggle[open]::details-content {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .abstract-toggle .abstract {
+    margin-top: 8px; /* plus the 4px row gap */
+  }
 }
 
 .abstract {

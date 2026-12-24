@@ -30,10 +30,14 @@ function highlightsHTML(p) {
   return `<ul class="highlights">${p.highlights.map(h => `<li>${esc(h)}</li>`).join("")}</ul>`;
 }
 
-function paperActions(p, abstractId) {
+function paperActions(p, featured = false) {
   return `
     <div class="actions">
-      ${abstractId ? `<button hidden class="btn small" type="button" aria-expanded="false" aria-controls="${abstractId}">abstract</button>` : ""}
+      ${featured ? `
+        <details class="abstract-toggle">
+          <summary class="btn small">abstract</summary>
+          <div class="abstract"><p>${esc(p.abstract)}</p></div>
+        </details>` : ""}
       <a class="btn small" href="https://doi.org/${esc(p.doi)}" target="_blank">paper ↗</a>
       <a class="btn small" href="https://doi2bib.org/bib/${esc(p.doi)}" target="_blank">bib ↗</a>
       <button hidden class="btn small" type="button" data-copy="${esc(p.doi)}">copy doi</button>
@@ -41,19 +45,16 @@ function paperActions(p, abstractId) {
     </div>`;
 }
 
-// prefix keeps abstract ids unique when a paper is both latest and selected
-const featuredPaper = prefix => (p, i) => {
-  const id = `abstract-${prefix}-${i}`;
+function featuredPaper(p) {
   return `
     <article class="featured-paper">
       <h4>${esc(p.title)}</h4>
       <p class="authors">${authorsHTML(p)}</p>
       <div class="meta">${esc(p.venue)} (${esc(p.year)})${isPreprint(p) ? ` <span class="tag">preprint</span>` : ""}</div>
       ${highlightsHTML(p)}
-      ${paperActions(p, id)}
-      <div class="abstract" id="${id}"><p>${esc(p.abstract)}</p></div>
+      ${paperActions(p, true)}
     </article>`;
-};
+}
 
 function paperRow(p) {
   const tags = isPreprint(p) ? `<span class="tag">preprint</span>` : "";
@@ -94,8 +95,8 @@ function publications(papers) {
 
   return {
     latestHidden: latest.length ? "" : " hidden",
-    "papers-latest": latest.map(featuredPaper("latest")).join(""),
-    "papers-selected": selected.map(featuredPaper("selected")).join(""),
+    "papers-latest": latest.map(featuredPaper).join(""),
+    "papers-selected": selected.map(featuredPaper).join(""),
     "all-count": `(${papers.length})`,
     "papers-all": all
   };
